@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miapet — Liên hệ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Miapet<span>VN</span></a>
+      <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="cart.html">Giỏ hàng</a>
+        <a href="contact.html" class="active">Liên hệ</a>
+        <div id="userArea">
+          <a class="btn btn-sm" href="auth.html">Đăng nhập</a>
+        </div>
+      </nav>
+      <button class="nav-toggle" aria-label="Mở menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="site-main">
+    <section class="container section contact">
+      <div class="grid contact-grid">
+        <!-- Thông tin liên hệ -->
+        <div>
+          <h1 class="section-title">Liên hệ</h1>
+          <p>Địa chỉ: 242 Hà Huy Giáp, Thạnh Lộc, Quận 12, Hồ Chí Minh, Việt Nam</p>
+
+          <!-- BẮT ĐẦU: Google Map Embed -->
+          <!-- Thay link trong src bằng link iframe lấy từ Google Maps -->
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15673.
+        434093655123!2d106.67149836977536!3d10.860312!2m3!1f0!2f0!3f0!3m2!1i1024!
+        2i768!4f13.1!3m3!1m2!1s0x3174d7d1de0ea915%3A0x2e9545ae40425a6a!2zQ-G7rWEg
+        aMOgbmcgdGjDuiBjxrBuZyBLaXR0eS1QZXQ!5e0!3m2!1svi!2s!4v1758102274002!5m2!1svi!2s" 
+          width="100%" 
+          height="300" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+          <!-- KẾT THÚC: Google Map Embed -->
+          <p>Điện thoại: 0976498814</p>
+          <p>Email: support@miapetvn.example</p>
+
+          <!-- Phần giờ mở cửa -->
+          <h2>Giờ mở cửa</h2>
+          <ul class="bullets">
+            <li>Thứ 2 - Thứ 6: 9:00 - 20:00</li>
+            <li>Thứ 7 - CN: 9:00 - 21:00</li>
+          </ul>
+
+          <!-- Phần liên kết mạng xã hội -->
+          <h2>Kết nối với chúng tôi</h2>
+          <ul class="social-links">
+            <li><a href="https://www.youtube.com/watch?v=hz1ZG_ENzrA" target="_blank">📺 YouTube</a></li>
+            <li><a href="https://www.tiktok.com/@nkshopsi_01/video/7517229330041244935?is_from_webapp=1&sender
+              _device=pc&web_id=7550982611737478663" target="_blank">🎵 TikTok</a></li>
+            <li><a href="https://www.facebook.com/groups/1778796118913184" target="_blank">📘 Facebook</a></li>
+          </ul>
+        </div>
+
+        <!-- Form gửi tin nhắn -->
+        <div id="contactWrapper">
+          <form class="card form" id="contactForm" style="display: none;">
+            <h3>Gửi tin nhắn</h3>
+            <label>Họ tên
+              <input id="contactName" type="text" placeholder="Nguyễn Văn A" required />
+            </label>
+            <label>Email
+              <input id="contactEmail" type="email" required readonly />
+            </label>
+            <label>Số điện thoại
+              <input id="contactPhone" type="tel" placeholder="0901234567" required />
+            </label>
+            <label>Nội dung
+              <textarea id="contactMessage" rows="4" placeholder="Tin nhắn của bạn..." required></textarea>
+            </label>
+            <button class="btn" type="submit">Gửi</button>
+          </form>
+
+          <!-- Nếu chưa login -->
+          <div id="loginNotice" class="card" style="display: none; padding: 20px; text-align: center;">
+            <p>Bạn cần <b>đăng nhập</b> để gửi tin nhắn.</p>
+            <a href="auth.html" class="btn">Đăng nhập ngay</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- Popup thông báo -->
+<div id="notifyModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span> <!-- nút X dùng class .close -->
+    <h2 id="modalTitle">Thông báo</h2>
+    <p id="modalMessage">Đã thực hiện thành công</p>
+  </div>
+</div>
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo logo-footer">Miapet<span>VN</span></div>
+        <p>Pet shop, phụ kiện & đồ ăn cho thú cưng. Lấy cảm hứng từ miapetvn.com (bài tập UI/UX học thuật).</p>
+      </div>
+      <div>
+        <h4>Liên kết</h4>
+        <ul class="link-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="products.html">Sản phẩm</a></li>
+          <li><a href="contact.html" class="active">Liên hệ</a></li>
+          <li><a href="auth.html">Đăng nhập</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Thông tin</h4>
+        <p>Đại học: Nguyễn Tất Thành<br/>Nhóm: Nhóm 3 người <br/>Email: phuc32272@gmail.com</p>
+      </div>
+    </div>
+    <div class="copyright">© 2025 MiapetVN — Academic UI/UX exercise</div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    // Toggle menu responsive
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.main-nav');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        nav.classList.toggle('open');
+      });
+    }
+
+    // Hiển thị user login + Admin link
+    function renderUser() {
+      const userArea = document.getElementById("userArea");
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (currentUser) {
+        let adminLink = "";
+        if (currentUser.email === "admin@miapet.vn") {
+          adminLink = `<a href="admin.html" class="btn btn-sm">Tin nhắn khách hàng</a>`;
+        }
+
+        userArea.innerHTML = `
+          <span>Xin chào, <b>${currentUser.name}</b></span>
+          ${adminLink}
+          <button class="btn btn-sm" id="logoutBtn">Đăng xuất</button>
+        `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          localStorage.removeItem("currentUser");
+          location.reload();
+        });
+      } else {
+        userArea.innerHTML = `<a class="btn btn-sm" href="auth.html">Đăng nhập</a>`;
+      }
+    }
+
+    // Hàm showModal dùng chung
+    function showModal(message, type = "success") {
+      const modal = document.getElementById("notifyModal");
+      const title = document.getElementById("modalTitle");
+      const msg = document.getElementById("modalMessage");
+      const modalContent = modal.querySelector(".modal-content");
+
+      if (type === "success") {
+        title.textContent = "🎉 Thành công!";
+        modalContent.classList.add("modal-success");
+        modalContent.classList.remove("modal-error");
+      } else {
+        title.textContent = "⚠️ Lỗi!";
+        modalContent.classList.add("modal-error");
+        modalContent.classList.remove("modal-success");
+      }
+
+      msg.textContent = message;
+      modal.style.display = "flex";
+
+      // Đóng modal
+      modal.querySelector(".close").onclick = () => modal.style.display = "none";
+      window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+    }
+
+    // Validate
+    function validateName(name) {
+      return /^[A-Za-zÀ-ỹ\s]+$/.test(name);
+    }
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+    function validatePhone(phone) {
+      return /^[0-9]{9,11}$/.test(phone);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderUser();
+
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      const contactForm = document.getElementById("contactForm");
+      const loginNotice = document.getElementById("loginNotice");
+
+      if (currentUser) {
+        // Nếu có đăng nhập -> hiển thị form
+        contactForm.style.display = "block";
+        loginNotice.style.display = "none";
+
+        // Gán email đã đăng nhập vào input và không cho sửa
+        const emailInput = document.getElementById("contactEmail");
+        emailInput.value = currentUser.email;
+        emailInput.addEventListener("input", () => {
+          if (emailInput.value !== currentUser.email) {
+            showModal("Email nhập không khớp với tài khoản đang đăng nhập!", "error");
+            emailInput.value = currentUser.email;
+          }
+        });
+
+        // Xử lý submit form
+        contactForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          const name = document.getElementById("contactName").value.trim();
+          const email = emailInput.value.trim();
+          const phone = document.getElementById("contactPhone").value.trim();
+          const message = document.getElementById("contactMessage").value.trim();
+
+          if (!name || !email || !phone || !message) {
+            showModal("Vui lòng nhập đầy đủ thông tin!", "error");
+            return;
+          }
+          if (!validateName(name)) {
+            showModal("Tên không được chứa số hoặc ký tự đặc biệt!", "error");
+            return;
+          }
+          if (!validateEmail(email)) {
+            showModal("Email không hợp lệ!", "error");
+            return;
+          }
+          if (!validatePhone(phone)) {
+            showModal("Số điện thoại phải từ 9-11 chữ số!", "error");
+            return;
+          }
+
+          // Lưu tin nhắn vào localStorage
+          let messages = JSON.parse(localStorage.getItem("messages")) || [];
+          messages.push({ name, email, phone, message, date: new Date().toLocaleString() });
+          localStorage.setItem("messages", JSON.stringify(messages));
+
+          showModal("Tin nhắn của bạn đã được gửi. Cảm ơn bạn đã liên hệ MiapetVN 💖", "success");
+          contactForm.reset();
+          emailInput.value = currentUser.email; // reset lại email
+        });
+      } else {
+        // Nếu chưa đăng nhập -> ẩn form, hiện thông báo
+        contactForm.style.display = "none";
+        loginNotice.style.display = "block";
+      }
+    });
+  </script>
+  <!-- Quảng cáo bên trái -->
+<div class="ad-banner left">
+  <a href="#">
+    <img src="https://images.pexels.com/photos/4587996/pexels-photo-4587996.jpeg?auto=compress&cs=tinysrgb&w=600&h=1200&fit=crop" alt="Quảng cáo trái">
+  </a>
+</div>
+
+<!-- Quảng cáo bên phải -->
+<div class="ad-banner right">
+  <a href="#">
+    <img src="https://images.pexels.com/photos/1170986/pexels-photo-1170986.jpeg?auto=compress&cs=tinysrgb&w=600&h=1200&fit=crop" alt="Quảng cáo phải">
+  </a>
+</body>
+</html>

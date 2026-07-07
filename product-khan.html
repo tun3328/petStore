@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khăn tắm thú cưng - Miapet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Miapet<span>VN</span></a>
+      <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="cart.html">Giỏ hàng</a>
+        <a href="contact.html">Liên hệ</a>
+        <div id="userArea">
+          <a class="btn btn-sm" href="auth.html">Đăng nhập</a>
+        </div>
+      </nav>
+      <button class="nav-toggle" aria-label="Mở menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Nội dung sản phẩm -->
+  <main class="site-main container section">
+    <div class="product-detail">
+      <div class="product-media">
+        <img src="https://paddy.vn/cdn/shop/files/khan-tam-cho-meo-sieu-tham-hut.jpg?v=1692494975" alt="Khăn tắm thú cưng">
+      </div>
+
+      <div class="product-info">
+        <h1>Khăn tắm thú cưng siêu thấm</h1>
+        <p class="price">95.000đ</p>
+        <p><strong>Mô tả:</strong> Khăn tắm siêu thấm dành cho chó mèo, chất liệu microfiber mềm mại, an toàn cho da, giúp làm khô nhanh sau khi tắm.</p>
+        <p><strong>Kích thước:</strong> 70cm x 140cm</p>
+        <p><strong>Màu sắc:</strong> Xanh dương, Hồng, Vàng</p>
+        <p><strong>Ưu điểm:</strong> Thấm hút gấp 3 lần khăn thường, giặt nhanh khô, tái sử dụng nhiều lần.</p>
+
+        <div class="qty-row">
+          <label for="qty">Số lượng:</label>
+          <input id="qty" type="number" value="1" min="1">
+        </div>
+
+        <div class="action-row">
+          <button class="btn" onclick="addToCart()">Thêm vào giỏ</button>
+          <a class="btn btn-outline" href="products.html">Tiếp tục mua</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo logo-footer">Miapet<span>VN</span></div>
+        <p>Pet shop, phụ kiện & đồ ăn cho thú cưng. Lấy cảm hứng từ miapetvn.com (bài tập UI/UX học thuật).</p>
+      </div>
+      <div>
+        <h4>Liên kết</h4>
+        <ul class="link-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="products.html">Sản phẩm</a></li>
+          <li><a href="contact.html">Liên hệ</a></li>
+          <li><a href="auth.html">Đăng nhập</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Thông tin</h4>
+        <p>Đại học: Nguyễn Tất Thành<br/>Nhóm: Nhóm 3 người <br/>Email: phuc32272@gmail.com</p>
+      </div>
+    </div>
+    <div class="copyright">© 2025 MiapetVN — Academic UI/UX exercise</div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    // Toggle menu responsive
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.main-nav');
+    if(toggle){
+      toggle.addEventListener('click', () => {
+        nav.classList.toggle('open');
+      });
+    }
+
+    // Thêm sản phẩm vào giỏ hàng
+    function addToCart() {
+      const product = {
+        name: "Khăn tắm thú cưng siêu thấm",
+        price: 95000,
+        qty: parseInt(document.getElementById("qty").value),
+        img: "https://paddy.vn/cdn/shop/files/khan-tam-cho-meo-sieu-tham-hut.jpg?v=1692494975"
+      };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      window.location.href = "cart.html";
+    }
+
+    // Hiển thị user login
+    function renderUser() {
+      const userArea = document.getElementById("userArea");
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if(currentUser){
+        let adminLink = "";
+        if(currentUser.email === "admin@miapet.vn"){
+          adminLink = `<a href="admin.html" class="btn btn-sm">Tin nhắn khách hàng</a>`;
+        }
+
+        userArea.innerHTML = `
+          <span>Xin chào, <b>${currentUser.name}</b></span>
+          ${adminLink}
+          <button class="btn btn-sm" id="logoutBtn">Đăng xuất</button>
+        `;
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          localStorage.removeItem("currentUser");
+          location.reload();
+        });
+      } else {
+        userArea.innerHTML = `<a class="btn btn-sm" href="auth.html">Đăng nhập</a>`;
+      }
+    }
+    document.addEventListener("DOMContentLoaded", renderUser);
+  </script>
+</body>
+</html>

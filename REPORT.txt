@@ -1,0 +1,29 @@
+# BÁO CÁO DỰ ÁN WEBSITE MIAPETVN
+
+## 1. Giới thiệu
+Website MiapetVN được xây dựng nhằm mô phỏng một cửa hàng bán thú cưng và phụ kiện trực tuyến.  
+Người dùng có thể duyệt sản phẩm, xem chi tiết, thêm vào giỏ hàng, liên hệ với cửa hàng.  
+Quản trị viên có thể vào trang Admin để quản lý sản phẩm.
+
+## 2. Công nghệ sử dụng
+- HTML5, CSS3
+- Responsive (Flexbox, Grid)
+
+## 3. Các chức năng chính
+- Trang chủ: hiển thị thông tin giới thiệu và danh mục nổi bật.
+- Trang sản phẩm: danh sách thú cưng, phụ kiện, thức ăn.
+- Trang chi tiết sản phẩm: mô tả + giá + ảnh.
+- Giỏ hàng: quản lý sản phẩm đã chọn.
+- Liên hệ: form gửi thông tin liên hệ.
+- Đăng nhập/Đăng ký: quản lý tài khoản cơ bản.
+- Admin: giao diện quản trị tin nhắn khách hàng.
+
+## 4. Kết quả đạt được
+- Website hoạt động cơ bản, hiển thị đúng UI/UX.
+- Có cấu trúc phân trang rõ ràng.
+- Thân thiện với người dùng.
+
+## 5. Hướng phát triển
+- Bổ sung backend (PHP, Node.js hoặc Django).
+- Thêm chức năng thanh toán trực tuyến.
+- Tối ưu tìm kiếm và lọc sản phẩm.

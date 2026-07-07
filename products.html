@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miapet — Cửa hàng thú cưng & phụ kiện</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Miapet<span>VN</span></a>
+      <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html" class="active">Sản phẩm</a>
+        <a href="cart.html">Giỏ hàng</a>
+        <a href="contact.html">Liên hệ</a>
+        <div id="userArea">
+          <a class="btn btn-sm" href="auth.html">Đăng nhập</a>
+        </div>
+      </nav>
+      <button class="nav-toggle" aria-label="Mở menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Nội dung -->
+  <main class="site-main">
+    <section class="container section">
+      <h1 class="section-title">Tất cả sản phẩm</h1>
+
+      <!-- Toolbar -->
+     <div class="toolbar">
+       <input id="searchInput" type="search" placeholder="Tìm sản phẩm..." />
+       <select id="sortSelect">
+          <option value="default">Sắp xếp: Mặc định</option>
+          <option value="asc">Giá tăng dần</option>
+          <option value="desc">Giá giảm dần</option>
+          <option value="new">Mới nhất</option>
+       </select>
+      </div>
+
+      <!-- Nhóm: Thú cưng -->
+      <h2 id="pets" class="pill">Thú cưng</h2>
+      <div class="grid product-grid">
+        <a class="product-card" href="product-choAlaska.html" data-date="2025-01-01">
+          <div class="product-media">
+            <img src="https://pethouse.com.vn/wp-content/uploads/2022/11/anh-cho-alaska-0002.jpg" alt="Chó Alaska">
+          </div>
+          <h3>Chó Alaska đực 3 tháng</h3>
+          <p class="price">6.900.000đ</p>
+        </a>
+        <a class="product-card" href="product-meo-anh.html" data-date="2025-01-15">
+          <div class="product-media">
+            <img src="https://osinthucung.com/wp-content/uploads/2021/04/meo-anh-long-ngan-1.jpg" alt="Mèo lông ngắn">
+          </div>
+          <h3>Mèo Anh lông ngắn</h3>
+          <p class="price">3.500.000đ</p>
+        </a>
+      </div>
+
+      <!-- Nhóm: Phụ kiện -->
+      <h2 id="accessories" class="pill">Phụ kiện</h2>
+      <div class="grid product-grid">
+        <a class="product-card" href="products-chuong.html" data-date="2025-02-01">
+          <div class="product-media">
+            <img src="https://down-vn.img.susercontent.com/file/6e8b811afe954fd5bf963e6966e01721" alt="Chuồng">
+          </div>
+          <h3>Chuồng gấp cho chó mèo</h3>
+          <p class="price">499.000đ</p>
+        </a>
+        <a class="product-card" href="product-khan.html" data-date="2025-02-05">
+          <div class="product-media">
+            <img src="https://paddy.vn/cdn/shop/files/khan-tam-cho-meo-sieu-tham-hut.jpg?v=1692494975" alt="Khăn">
+          </div>
+          <h3>Khăn tắm siêu thấm</h3>
+          <p class="price">95.000đ</p>
+        </a>
+      </div>
+
+      <!-- Nhóm: Đồ ăn -->
+      <h2 id="food" class="pill">Đồ ăn</h2>
+      <div class="grid product-grid">
+        <a class="product-card" href="product-thucanhatmeo.html" data-date="2025-02-10">
+          <div class="product-media">
+            <img src="https://cf.shopee.vn/file/835e8656a2f057839bdb3be51c38fd38" alt="Thức ăn hạt">
+          </div>
+          <h3>Hạt cho mèo Adult 2kg</h3>
+          <p class="price">239.000đ</p>
+        </a>
+        <a class="product-card" href="products-thucanviga.html" data-date="2025-02-12">
+          <div class="product-media">
+            <img src="https://cdn.tgdd.vn/Files/2021/04/14/1343337/10-loai-thuc-an-cho-cho-con-dinh-duong-nhat-hien-nay-202104141607455376.jpg" alt="Thức ăn vị gà 1.5kg">
+          </div>
+          <h3>Thức ăn cho chó lớn Pedigree vị gà túi 1.5kg</h3>
+          <p class="price">235.000đ</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo logo-footer">Miapet<span>VN</span></div>
+        <p>Pet shop, phụ kiện & đồ ăn cho thú cưng. Lấy cảm hứng từ miapetvn.com (bài tập UI/UX học thuật).</p>
+      </div>
+      <div>
+        <h4>Liên kết</h4>
+        <ul class="link-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="products.html">Sản phẩm</a></li>
+          <li><a href="contact.html">Liên hệ</a></li>
+          <li><a href="auth.html">Đăng nhập</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Thông tin</h4>
+        <p>Đại học: Nguyễn Tất Thành<br/>Nhóm: Nhóm 3 người <br/>Email: phuc32272@gmail.com</p>
+      </div>
+    </div>
+    <div class="copyright">© 2025 MiapetVN — Academic UI/UX exercise</div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    // Toggle menu responsive
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.main-nav');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        nav.classList.toggle('open');
+      });
+    }
+
+    // Elements
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const productCards = document.querySelectorAll(".product-card");
+    let products = Array.from(productCards);
+
+    // Gán data-date nếu chưa có
+    products.forEach(card => {
+      if (!card.dataset.date) {
+        const today = new Date().toISOString().split("T")[0];
+        card.dataset.date = today;
+      }
+    });
+
+    // Hàm lấy giá
+    function getPrice(card) {
+      const priceText = card.querySelector(".price")?.innerText || "";
+      return parseInt(priceText.replace(/\D/g, "")) || 0;
+    }
+
+    // Lọc sản phẩm (theo từng nhóm)
+    function filterProducts() {
+      const q = (searchInput.value || "").toLowerCase();
+
+      const groups = [
+        { id: "pets", label: "Thú cưng" },
+        { id: "accessories", label: "Phụ kiện" },
+        { id: "food", label: "Đồ ăn" },
+      ];
+
+      groups.forEach(group => {
+        const sectionTitle = document.getElementById(group.id);
+        const grid = sectionTitle?.nextElementSibling;
+        if (!grid) return;
+
+        let cards = Array.from(grid.querySelectorAll(".product-card"));
+        let matchCount = 0;
+
+        cards.forEach(card => {
+          const name = (card.querySelector("h3")?.innerText || "").toLowerCase();
+          if (name.includes(q)) {
+            card.style.display = "";
+            matchCount++;
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        // Thêm/thay thế thông báo
+        let messageEl = grid.nextElementSibling;
+        if (!messageEl || !messageEl.classList.contains("no-result")) {
+          messageEl = document.createElement("p");
+          messageEl.className = "no-result";
+          messageEl.style.color = "red";
+          messageEl.style.fontWeight = "bold";
+          messageEl.style.marginTop = "5px";
+          grid.insertAdjacentElement("afterend", messageEl);
+        }
+
+        if (matchCount === 0) {
+          messageEl.innerText = `Sản phẩm không tồn tại ở mục ${group.label}`;
+          messageEl.style.display = "block";
+        } else {
+          messageEl.style.display = "none";
+        }
+      });
+    }
+
+    // Sắp xếp sản phẩm
+    function sortProducts() {
+      const option = sortSelect.value;
+      const parentGrids = new Map();
+
+      products.forEach(card => {
+        const grid = card.closest(".product-grid");
+        if (!grid) return;
+        if (!parentGrids.has(grid)) parentGrids.set(grid, []);
+        parentGrids.get(grid).push(card);
+      });
+
+      parentGrids.forEach((items, grid) => {
+        let visibleItems = items.filter(i => i.style.display !== "none");
+
+        if (option === "asc") {
+          visibleItems.sort((a, b) => getPrice(a) - getPrice(b));
+        } else if (option === "desc") {
+          visibleItems.sort((a, b) => getPrice(b) - getPrice(a));
+        } else if (option === "new") {
+          visibleItems.sort((a, b) => {
+            const da = new Date(a.dataset.date || "2000-01-01");
+            const db = new Date(b.dataset.date || "2000-01-01");
+            return db - da;
+          });
+        }
+
+        visibleItems.forEach(item => grid.appendChild(item));
+      });
+    }
+
+    // Event listeners
+    if (searchInput) searchInput.addEventListener("input", () => {
+      filterProducts();
+      sortProducts();
+    });
+    if (sortSelect) sortSelect.addEventListener("change", sortProducts);
+
+    // === Hiển thị user đăng nhập + admin link ===
+    function renderUser() {
+      const userArea = document.getElementById("userArea");
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+      if (currentUser) {
+        let adminLink = "";
+        if (currentUser.email === "admin@miapet.vn") {
+          adminLink = `<a href="admin.html" class="btn btn-sm">Tin nhắn khách hàng</a>`;
+        }
+
+        userArea.innerHTML = `
+          <span>Xin chào, <b>${currentUser.name}</b></span>
+          ${adminLink}
+          <button class="btn btn-sm" id="logoutBtn">Đăng xuất</button>
+        `;
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          localStorage.removeItem("currentUser");
+          location.reload();
+        });
+      } else {
+        userArea.innerHTML = `<a class="btn btn-sm" href="auth.html">Đăng nhập</a>`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", renderUser);
+  </script>
+  <!-- Quảng cáo bên trái -->
+<div class="ad-banner left">
+  <a href="#">
+    <img src="https://images.pexels.com/photos/4587996/pexels-photo-4587996.jpeg?auto=compress&cs=tinysrgb&w=600&h=1200&fit=crop" alt="Quảng cáo trái">
+  </a>
+</div>
+
+<!-- Quảng cáo bên phải -->
+<div class="ad-banner right">
+  <a href="#">
+    <img src="https://images.pexels.com/photos/1170986/pexels-photo-1170986.jpeg?auto=compress&cs=tinysrgb&w=600&h=1200&fit=crop" alt="Quảng cáo phải">
+  </a>
+</body>
+</html>

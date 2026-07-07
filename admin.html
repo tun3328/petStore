@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miapet — Admin Quản lý tin nhắn</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Miapet<span>VN</span></a>
+      <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="cart.html">Giỏ hàng</a>
+        <a href="contact.html">Liên hệ</a>
+        <div id="userArea">
+          <a class="btn btn-sm" href="auth.html">Đăng nhập</a>
+        </div>
+      </nav>
+      <button class="nav-toggle" aria-label="Mở menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Nội dung -->
+  <main class="site-main container section">
+    <h1 class="section-title">Dashboard quản trị tin nhắn</h1>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+      <div class="card stat-box">Tổng số: <span id="statTotal">0</span></div>
+      <div class="card stat-box">Đã xử lý: <span id="statProcessed">0</span></div>
+      <div class="card stat-box">Chưa xử lý: <span id="statPending">0</span></div>
+    </div>
+
+    <!-- Tabs biểu đồ -->
+    <div class="tabs">
+      <button class="tab active" data-tab="statusChart">Theo trạng thái</button>
+      <button class="tab" data-tab="dayChart">Theo ngày</button>
+      <button class="tab" data-tab="monthChart">Theo tháng</button>
+      <button class="tab" data-tab="yearChart">Theo năm</button>
+    </div>
+
+    <div class="tab-panels">
+      <canvas id="statusChart" class="panel active"></canvas>
+      <canvas id="dayChart" class="panel"></canvas>
+      <canvas id="monthChart" class="panel"></canvas>
+      <canvas id="yearChart" class="panel"></canvas>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="🔍 Tìm tin nhắn...">
+      <button class="btn" id="exportCsvBtn">⬇ Xuất CSV</button>
+      <button class="btn btn-outline" id="clearAllBtn">🗑 Xóa tất cả</button>
+    </div>
+
+    <!-- Danh sách tin nhắn -->
+    <div class="card admin-box">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Nội dung</th>
+            <th>Thời gian</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="messageTableBody"></tbody>
+      </table>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </main>
+
+  <!-- Modal chi tiết -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Chi tiết tin nhắn</h3>
+      <p><b>Họ tên:</b> <span id="modalName"></span></p>
+      <p><b>Email:</b> <span id="modalEmail"></span></p>
+      <p><b>Nội dung:</b> <span id="modalMessage"></span></p>
+      <p><b>Thời gian:</b> <span id="modalTime"></span></p>
+      <p><b>Trạng thái:</b> <span id="modalStatus"></span></p>
+    </div>
+  </div>
+
+  <!-- Modal thông báo -->
+  <div id="notifyModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('notifyModal')">&times;</span>
+      <h2 id="modalTitle">Thông báo</h2>
+      <p id="modalMessage">Đã thực hiện thành công</p>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h2 id="confirmTitle">Xác nhận</h2>
+      <p id="confirmText">Bạn có chắc chắn?</p>
+      <div style="margin-top:1rem;">
+        <button class="btn-sm" id="confirmYes">Đồng ý</button>
+        <button class="btn-sm btn-outline" id="confirmNo">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    // ===== Bảo vệ admin =====
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    if (!currentUser || currentUser.email !== "admin@miapet.vn") {
+      alert("Bạn không có quyền truy cập!");
+      window.location.href = "index.html";
+    }
+
+    // ===== Menu toggle =====
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.main-nav');
+    if(toggle){ toggle.addEventListener('click',()=>nav.classList.toggle('open')); }
+
+    // ===== Render user =====
+    function renderUser() {
+      const userArea = document.getElementById("userArea");
+      if (currentUser) {
+        userArea.innerHTML = `
+          <span>Xin chào, <b>${currentUser.name}</b></span>
+          <button id="logoutBtn" class="btn btn-sm btn-outline">Đăng xuất</button>
+        `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          localStorage.removeItem("currentUser");
+          location.href="index.html";
+        });
+      } else {
+        userArea.innerHTML = `<a class="btn btn-sm" href="auth.html">Đăng nhập</a>`;
+      }
+    }
+    document.addEventListener("DOMContentLoaded", renderUser);
+
+    // ===== Modal chi tiết =====
+    const modal = document.getElementById("detailModal");
+    const spanClose = modal.querySelector(".close");
+    spanClose.onclick = ()=>modal.style.display="none";
+    window.onclick = e=>{ 
+      if(e.target==modal) modal.style.display="none"; 
+    }
+
+    // ===== State =====
+    let messages = JSON.parse(localStorage.getItem("messages")) || [];
+    messages = messages.map(m=>{
+      let time = m.time;
+      try {
+        const d = new Date(time);
+        if (!isNaN(d.getTime())) {
+          time = d.toISOString();
+        } else {
+          time = new Date().toISOString();
+        }
+      } catch {
+        time = new Date().toISOString();
+      }
+      return {...m, time, status: m.status || "pending"};
+    });
+    localStorage.setItem("messages",JSON.stringify(messages));
+
+    let currentPage = 1;
+    const pageSize = 5;
+
+    // ===== Render table =====
+    function renderMessages(){
+      const tbody=document.getElementById("messageTableBody");
+      const search=document.getElementById("searchInput").value.toLowerCase();
+      let filtered=messages.filter(m=>
+        m.name.toLowerCase().includes(search)||
+        m.email.toLowerCase().includes(search)||
+        m.message.toLowerCase().includes(search)
+      );
+      const start=(currentPage-1)*pageSize;
+      const paginated=filtered.slice(start,start+pageSize);
+
+      tbody.innerHTML=paginated.map((msg,i)=>`
+        <tr>
+          <td>${msg.name}</td>
+          <td>${msg.email}</td>
+          <td>${msg.message.substring(0,30)}...</td>
+          <td>${new Date(msg.time).toLocaleString("vi-VN")}</td>
+          <td>
+            <button class="btn-sm ${msg.status==='processed'?'btn-success':'btn-warning'}"
+              onclick="toggleStatus(${start+i})">
+              ${msg.status==='processed'?'Đã xử lý':'Chưa xử lý'}
+            </button>
+          </td>
+          <td>
+            <button class="btn-sm" onclick="viewDetail(${start+i})">👁 Xem</button>
+            <button class="btn-sm btn-outline" onclick="confirmDelete(${start+i})">❌ Xóa</button>
+          </td>
+        </tr>
+      `).join("")||"<tr><td colspan='6'>Không có dữ liệu</td></tr>";
+
+      renderPagination(filtered.length);
+      updateStats();
+      renderCharts();
+    }
+
+    // ===== Phân trang =====
+    function renderPagination(total){
+      const totalPages=Math.ceil(total/pageSize);
+      const pag=document.getElementById("pagination");
+      pag.innerHTML="";
+      for(let i=1;i<=totalPages;i++){
+        pag.innerHTML+=`<button class="btn-sm ${i===currentPage?'active':''}" onclick="gotoPage(${i})">${i}</button>`;
+      }
+    }
+    function gotoPage(p){ currentPage=p; renderMessages(); }
+
+    // ===== Hành động =====
+    function viewDetail(i){
+      const msg=messages[i];
+      document.getElementById("modalName").innerText=msg.name;
+      document.getElementById("modalEmail").innerText=msg.email;
+      document.getElementById("modalMessage").innerText=msg.message;
+      document.getElementById("modalTime").innerText=new Date(msg.time).toLocaleString("vi-VN");
+      document.getElementById("modalStatus").innerText=msg.status==='processed'?'Đã xử lý':'Chưa xử lý';
+      modal.style.display="block";
+    }
+
+    // ===== Modal xác nhận dùng chung =====
+    let confirmCallback=null;
+    const confirmModal=document.getElementById("confirmModal");
+    document.getElementById("confirmYes").onclick=()=>{
+      if(confirmCallback) confirmCallback();
+      confirmModal.style.display="none";
+    };
+    document.getElementById("confirmNo").onclick=()=>{
+      confirmModal.style.display="none";
+    };
+    function openConfirm(message,cb){
+      document.getElementById("confirmText").textContent=message;
+      confirmModal.style.display="flex";
+      confirmCallback=cb;
+    }
+
+    // Xóa 1 tin nhắn
+    function confirmDelete(i){
+      openConfirm("Bạn có chắc chắn muốn xóa tin nhắn này?",()=>{
+        messages.splice(i,1);
+        localStorage.setItem("messages",JSON.stringify(messages));
+        renderMessages();
+        showModal('Xóa tin nhắn thành công!','success');
+      });
+    }
+
+    // Xóa tất cả
+    document.getElementById("clearAllBtn").onclick=()=>{
+      openConfirm("Bạn có chắc chắn muốn xóa toàn bộ tin nhắn?",()=>{
+        messages=[];
+        localStorage.removeItem("messages");
+        renderMessages();
+        showModal('Đã xóa tất cả tin nhắn!','success');
+      });
+    };
+
+    // Toggle trạng thái
+    function toggleStatus(i){
+      messages[i].status = messages[i].status==='processed'?'pending':'processed';
+      localStorage.setItem("messages",JSON.stringify(messages));
+      renderMessages();
+      showModal('Cập nhật trạng thái thành công!','success');
+    }
+
+    // ===== Xuất CSV =====
+    document.getElementById("exportCsvBtn").onclick=()=>{
+      let csv="Họ tên,Email,Nội dung,Thời gian,Trạng thái\n";
+      messages.forEach(m=>{
+        csv+=`${m.name},${m.email},"${m.message}",${new Date(m.time).toLocaleString("vi-VN")},${m.status}\n`;
+      });
+      const blob=new Blob([csv],{type:"text/csv"});
+      const link=document.createElement("a");
+      link.href=URL.createObjectURL(blob);
+      link.download="messages.csv";
+      link.click();
+    }
+
+    // ===== Dashboard =====
+    function updateStats(){
+      const total=messages.length;
+      const processed=messages.filter(m=>m.status==='processed').length;
+      document.getElementById("statTotal").innerText=total;
+      document.getElementById("statProcessed").innerText=processed;
+      document.getElementById("statPending").innerText=total-processed;
+    }
+
+    // ===== Biểu đồ =====
+    let charts={};
+    function renderCharts(){
+      const ctxs=["statusChart","dayChart","monthChart","yearChart"];
+      ctxs.forEach(id=>{ if(charts[id]) charts[id].destroy(); });
+
+      const processed=messages.filter(m=>m.status==='processed').length;
+      const pending=messages.length-processed;
+      charts.statusChart=new Chart(document.getElementById("statusChart"),{
+        type:"pie",
+        data:{labels:["Đã xử lý","Chưa xử lý"],
+        datasets:[{data:[processed,pending],backgroundColor:["#4caf50","#ff9800"]}]}
+      });
+
+      const byDay={};
+      messages.forEach(m=>{
+        const d=new Date(m.time).toLocaleDateString("vi-VN");
+        byDay[d]=(byDay[d]||0)+1;
+      });
+      charts.dayChart=new Chart(document.getElementById("dayChart"),{
+        type:"bar",
+        data:{labels:Object.keys(byDay),datasets:[{label:"Tin nhắn",data:Object.values(byDay),backgroundColor:"#2196f3"}]}
+      });
+
+      const byMonth={};
+      messages.forEach(m=>{
+        const d=new Date(m.time);
+        const key=`${d.getMonth()+1}/${d.getFullYear()}`;
+        byMonth[key]=(byMonth[key]||0)+1;
+      });
+      charts.monthChart=new Chart(document.getElementById("monthChart"),{
+        type:"bar",
+        data:{labels:Object.keys(byMonth),datasets:[{label:"Tin nhắn",data:Object.values(byMonth),backgroundColor:"#9c27b0"}]}
+      });
+
+      const byYear={};
+      messages.forEach(m=>{
+        const d=new Date(m.time).getFullYear();
+        byYear[d]=(byYear[d]||0)+1;
+      });
+      charts.yearChart=new Chart(document.getElementById("yearChart"),{
+        type:"bar",
+        data:{labels:Object.keys(byYear),datasets:[{label:"Tin nhắn",data:Object.values(byYear),backgroundColor:"#ff5722"}]}
+      });
+    }
+
+    // ===== Tabs =====
+    document.querySelectorAll(".tab").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // ===== Search =====
+    document.getElementById("searchInput").addEventListener("input",()=>{currentPage=1;renderMessages();});
+
+    // ===== Khởi tạo =====
+    renderMessages();
+
+    // ===== Modal thông báo =====
+    function showModal(message, type="success") {
+      const modal = document.getElementById("notifyModal");
+      const title = document.getElementById("modalTitle");
+      const msg = document.getElementById("modalMessage");
+
+      modal.classList.remove("success","error");
+      modal.classList.add(type);
+
+      title.textContent = (type === "success") ? "Thành công" : "Lỗi";
+      msg.textContent = message;
+
+      modal.style.display = "flex";
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+    window.addEventListener("click", function(e) {
+      ["notifyModal","confirmModal"].forEach(id=>{
+        const modal=document.getElementById(id);
+        if(e.target===modal) closeModal(id);
+      });
+    });
+  </script>
+
+  <!-- CSS -->
+  <style>
+    .dashboard {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem;}
+    .stat-box {text-align:center;font-size:1.2rem;padding:1rem;}
+    .tabs {margin:1rem 0;display:flex;gap:.5rem;}
+    .tab {padding:.5rem 1rem;border:1px solid #ccc;cursor:pointer;background:#f5f5f5;}
+    .tab.active {background:#2196f3;color:#fff;}
+    .panel {display:none;max-height:400px;}
+    .panel.active {display:block;}
+    .toolbar {margin:1rem 0;display:flex;gap:.5rem;justify-content:flex-end;}
+    .admin-table {width:100%;border-collapse:collapse;}
+    .admin-table th,.admin-table td {border:1px solid #ddd;padding:.5rem;}
+    .pagination {margin-top:.5rem;text-align:center;}
+    .pagination button {margin:0 .25rem;}
+    .modal {display:none;position:fixed;z-index:999;left:0;top:0;width:100%;height:100%;
+            background:rgba(0,0,0,.5);justify-content:center;align-items:center;}
+    .modal-content {background:#fff;padding:1rem 1.5rem;border-radius:.5rem;width:90%;
+                    max-width:500px;text-align:center;position:relative;}
+    .close {position:absolute;top:.5rem;right:.5rem;font-size:1.2rem;cursor:pointer;}
+    .btn-sm {padding:.25rem .5rem;font-size:.85rem;cursor:pointer;}
+    .btn-success {background:#4caf50;color:#fff;}
+    .btn-warning {background:#ff9800;color:#fff;}
+    .btn-outline {background:#fff;border:1px solid #ccc;}
+    .btn-outline:hover {background:#eee;}
+    #notifyModal.success .modal-content { border-left:5px solid #4caf50; }
+    #notifyModal.error .modal-content { border-left:5px solid #f44336; }
+  </style>
+</body>
+</html>

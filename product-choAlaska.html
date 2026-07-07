@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chó Alaska - Miapet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Miapet<span>VN</span></a>
+      <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="cart.html">Giỏ hàng</a>
+        <a href="contact.html">Liên hệ</a>
+        <div id="userArea">
+          <a class="btn btn-sm" href="auth.html">Đăng nhập</a>
+        </div>
+      </nav>
+      <!-- Nút menu di động -->
+      <button class="nav-toggle" aria-label="Mở menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Nội dung -->
+  <main class="site-main container section">
+    <div class="product-detail">
+      <!-- Hình ảnh -->
+      <div class="product-media">
+        <img src="https://pethouse.com.vn/wp-content/uploads/2022/11/anh-cho-alaska-0002.jpg" alt="Chó Alaska">
+      </div>
+
+      <!-- Thông tin -->
+      <div class="product-info">
+        <h1>Chó Alaska thuần chủng</h1>
+        <p class="price">6.900.000đ</p>
+        <p><strong>Mô tả:</strong> Giống chó Alaska Malamute nổi tiếng với bộ lông dày, thân hình to khỏe, tính cách hiền lành, trung thành. Thích hợp nuôi trong gia đình và dễ huấn luyện.</p>
+        <p><strong>Kích thước:</strong> 70cm x 140cm</p>
+        <p><strong>Tuổi:</strong> 2 tháng, 3 tháng</p>
+
+        <!-- Số lượng -->
+        <div class="qty-row">
+          <label for="qty">Số lượng:</label>
+          <input id="qty" type="number" value="1" min="1">
+        </div>
+
+        <!-- Hành động -->
+        <div class="action-row">
+          <button class="btn" onclick="addToCart()">Thêm vào giỏ</button>
+          <a class="btn btn-outline" href="products.html">Tiếp tục mua</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo logo-footer">Miapet<span>VN</span></div>
+        <p>Pet shop, phụ kiện & đồ ăn cho thú cưng. Lấy cảm hứng từ miapetvn.com (bài tập UI/UX học thuật).</p>
+      </div>
+      <div>
+        <h4>Liên kết</h4>
+        <ul class="link-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="products.html">Sản phẩm</a></li>
+          <li><a href="contact.html">Liên hệ</a></li>
+          <li><a href="auth.html">Đăng nhập</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Thông tin</h4>
+        <p>Đại học: Nguyễn Tất Thành<br/>Nhóm: Nhóm 3 người<br/>Email: phuc32272@gmail.com</p>
+      </div>
+    </div>
+    <div class="copyright">© 2025 MiapetVN — Academic UI/UX exercise</div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    // Toggle menu responsive
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.main-nav');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        nav.classList.toggle('open');
+      });
+    }
+
+    // Thêm sản phẩm vào giỏ (cộng dồn nếu đã có)
+    function addToCart() {
+      const qty = parseInt(document.getElementById("qty").value);
+      const product = {
+        name: "Chó Alaska thuần chủng",
+        price: 6900000,
+        img: "https://pethouse.com.vn/wp-content/uploads/2022/11/anh-cho-alaska-0002.jpg",
+        qty: qty
+      };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(item => item.name === product.name);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push(product);
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      window.location.href = "cart.html";
+    }
+
+    // Render user login/logout
+    function renderUser() {
+      const userArea = document.getElementById("userArea");
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (currentUser) {
+        userArea.innerHTML = `
+          <span>Xin chào, <b>${currentUser.name}</b></span>
+          <button class="btn btn-sm" id="logoutBtn">Đăng xuất</button>
+        `;
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+          localStorage.removeItem("currentUser");
+          location.reload();
+        });
+      } else {
+        userArea.innerHTML = `<a class="btn btn-sm" href="auth.html">Đăng nhập</a>`;
+      }
+    }
+    document.addEventListener("DOMContentLoaded", renderUser);
+  </script>
+</body>
+</html>
